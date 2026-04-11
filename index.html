@@ -11,24 +11,67 @@
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">Première · Mathématiques · Probabilités</div>
-    <h1>Probabilités <em>conditionnelles</em><br>et indépendance</h1>
-    <p class="hero-sub">Arbres pondérés, tableaux croisés, formule des probabilités totales et méthode de Monte-Carlo.</p>
-    <nav class="nav-pills">
+<!-- NAV FIXE -->
+<header class="sticky-nav" id="stickyNav">
+  <div class="sticky-nav-inner">
+    <span class="sticky-nav-brand">\(P_{B}(A) = \dfrac{P(A\cap B)}{P(B)}\)</span>
+    <nav class="sticky-nav-links" id="stickyNavLinks">
       <a href="#def">01 Définitions</a>
-      <a href="#arbre">02 Arbres pondérés</a>
-      <a href="#tableau">03 Tableaux croisés</a>
-      <a href="#totales">04 Prob. totales</a>
+      <a href="#arbre">02 Arbres</a>
+      <a href="#tableau">03 Tableaux</a>
+      <a href="#totales">04 Probas totales</a>
       <a href="#independance">05 Indépendance</a>
       <a href="#montecarlo">06 Monte-Carlo</a>
       <a href="#qcm">07 QCM</a>
       <a href="#contact">08 Contact</a>
     </nav>
   </div>
+</header>
+
+
+<div id="lock-screen">
+    <div class="lock-card">
+        <div class="lc-badge">Accès Protégé</div>
+        <h2>Probabilités conditionnelles</h2>
+        <p>Saisissez le code pour accéder aux ressources de Première.</p>
+        <input type="password" id="password-input" placeholder="Code secret...">
+        <button onclick="checkPassword()">Déverrouiller</button>
+        <p id="error-message">Code incorrect. Veuillez réessayer.</p>
+    </div>
 </div>
+
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Première · Mathématiques · Probabilités</div>
+    <h1>Probabilités <em>conditionnelles</em><br>et indépendance</h1>
+    <p class="hero-sub">
+      <a href="https://eduscol.education.fr/document/24565/download" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent3); border: 1px solid rgba(78, 174, 224, 0.35); border-radius: 4px; padding: 0.3rem 0.8rem; text-decoration: none; transition: border-color 0.2s, background 0.2s;" onmouseover="this.style.background='rgba(78,174,224,.08)';this.style.borderColor='var(--accent3)'" onmouseout="this.style.background='';this.style.borderColor='rgba(78,174,224,.35)'">
+    📄 Programme officiel Éduscol ↗
+      </a>
+    </p>
+    <!--
+    <nav class="main-nav">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span style="font-family: var(--serif); font-weight:700;">Probabilités conditionnelles</span>
+        </div>
+        <div class="nav-links">
+          <a href="#def">01 Définitions</a>
+          <a href="#arbre">02 Arbres pondérés</a>
+          <a href="#tableau">03 Tableaux croisés</a>
+          <a href="#totales">04 Probabilités totales</a>
+          <a href="#independance">05 Indépendance</a>
+          <a href="#montecarlo">06 Monte-Carlo</a>
+          <a href="#qcm">07 QCM</a>
+          <a href="#contact">08 Contact</a>
+        </div>
+      </div>
+    </nav>
+    -->
+  </div>
+</header>
 
 <!-- ════════════════════════════════════════════
   01 — DÉFINITIONS
@@ -247,57 +290,43 @@
 <!-- ════════════════════════════════════════════
   08 — CONTACT & LIENS
 ════════════════════════════════════════════ -->
-<div class="section fade-in" id="contact">
-  <span class="section-num">08 — Contact & Ressources</span>
-  <h2>Prendre rendez-vous</h2>
+<section id="contact" class="section">
+    <span class="sec-num">04</span>
+    <h2>Contact & Ressources</h2>
+    
+    <div class="contact-grid">
+        <a href="https://forms.gle/JEVVRr9GfTMru5mM8" class="contact-card" target="_blank">
+            <div class="cc-icon">📋</div>
+            <div class="cc-text">
+                <strong>Formulaire</strong>
+                <span>Google Forms</span>
+            </div>
+        </a>
+        <a href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" class="contact-card" target="_blank">
+            <div class="cc-icon">👨‍👩‍👧</div>
+            <div class="cc-text">
+                <strong>Parents</strong>
+                <span>Calendly (15 min)</span>
+            </div>
+        </a>
+    </div>
 
-  <div class="link-grid">
-    <a class="link-card" href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank" rel="noopener">
-      <div class="lc-icon">📋</div>
-      <div class="lc-title">Formulaire de contact</div>
-      <div class="lc-sub">Google Forms</div>
-    </a>
-    <a class="link-card" href="https://calendly.com/didaskalosmanthanon/30min" target="_blank" rel="noopener">
-      <div class="lc-icon">🎓</div>
-      <div class="lc-title">Élèves</div>
-      <div class="lc-sub">Séance de 30 min — Calendly</div>
-    </a>
-    <a class="link-card" href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank" rel="noopener">
-      <div class="lc-icon">👨‍🏫</div>
-      <div class="lc-title">Profs & formateurs</div>
-      <div class="lc-sub">Appel 45 min — Calendly</div>
-    </a>
-    <a class="link-card" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank" rel="noopener">
-      <div class="lc-icon">👨‍👩‍👧</div>
-      <div class="lc-title">Parents</div>
-      <div class="lc-sub">Présentation 15 min — Calendly</div>
-    </a>
-  </div>
-
-  <h3>QR Codes</h3>
-  <div class="qr-row">
-    <div class="qr-item">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://forms.gle/JEVVRr9GfTMru5mM8" alt="QR Formulaire">
-      <div class="qr-label">Formulaire</div>
+    <h3 style="margin-top: 2rem; font-family: var(--cond); text-transform: uppercase; font-size: 0.9rem; color: var(--mid);">Accès Rapide</h3>
+    <div class="qr-row">
+        <div class="qr-item">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=https://forms.gle/JEVVRr9GfTMru5mM8" alt="QR Formulaire">
+            <div class="qr-lbl">Formulaire</div>
+        </div>
+        <div class="qr-item">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" alt="QR Parents">
+            <div class="qr-lbl">RDV Parents</div>
+        </div>
     </div>
-    <div class="qr-item">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://calendly.com/didaskalosmanthanon/30min" alt="QR Élèves">
-      <div class="qr-label">RDV Élèves</div>
-    </div>
-    <div class="qr-item">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" alt="QR Profs">
-      <div class="qr-label">RDV Profs</div>
-    </div>
-    <div class="qr-item">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" alt="QR Parents">
-      <div class="qr-label">RDV Parents</div>
-    </div>
-  </div>
-</div>
+</section>
 
 <!-- FOOTER -->
 <div style="background:var(--ink);color:rgba(247,244,238,.5);text-align:center;padding:28px;font-size:.78rem;font-family:var(--mono);">
-  Probabilités Conditionnelles & Indépendance · Première · Programme officiel 2021
+  Probabilités Conditionnelles & Indépendance · Première · <a href="https://eduscol.education.gouv.fr/sites/default/files/document/spe632annexe1063168pdf-84156.pdf" target="_blank" rel="noopener noreferrer">Programme officiel 2021</a>
 </div>
 
 <script src="script.js"></script>

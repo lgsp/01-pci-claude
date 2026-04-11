@@ -1,10 +1,26 @@
 // ══════════════════════════════════════════════
-//  INTERSECTION OBSERVER — fade-in
+//  INTERSECTION OBSERVER — fade-in + nav active
 // ══════════════════════════════════════════════
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: .1 });
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Nav active highlight
+(function(){
+  const links = document.querySelectorAll('.sticky-nav-links a');
+  const sections = [...document.querySelectorAll('.section[id], .qcm-section[id], section[id]')];
+  if(!links.length || !sections.length) return;
+  const setActive = id => {
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    const active = document.querySelector('.sticky-nav-links a.active');
+    if(active) active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+  };
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-52px 0px -60% 0px', threshold: 0 });
+  sections.forEach(s => navObserver.observe(s));
+})();
 
 // ══════════════════════════════════════════════
 //  01 — FAUX POSITIFS
@@ -509,3 +525,32 @@ retypeset();
 // Re-typeset after dynamic renders
 const origFp = fpUpdate;
 fpUpdate = function(){ origFp(); retypeset(); };
+
+// Le hash SHA-256 correspondant à "MATH2026" (par exemple)
+const MASTER_HASH = "6ffef58fe2dcd8043eba7cb97936743ef6b103394b906f20cc867fec9f1164a1";
+
+async function hashString(str) {
+    const msgBuffer = new TextEncoder().encode(str);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+    return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function checkPassword() {
+    const input = document.getElementById('password-input').value;
+    const hash = await hashString(input);
+    
+    if (hash === MASTER_HASH) {
+        document.getElementById('lock-screen').style.display = 'none';
+        // Optionnel : garder la session active sur ce navigateur
+        localStorage.setItem('app_unlocked', 'true');
+    } else {
+        document.getElementById('error-message').style.display = 'block';
+    }
+}
+
+// Vérifier si déjà déverrouillé au chargement
+window.addEventListener('DOMContentLoaded', () => {
+    if (localStorage.getItem('app_unlocked') === 'true') {
+        document.getElementById('lock-screen').style.display = 'none';
+    }
+});
